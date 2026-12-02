@@ -1,0 +1,9 @@
+{
+  "at": 1796100000,
+  "limit": 6,
+  "options": {
+    "channel": "merchant",
+    "visitor": "walkthrough-customer"
+  },
+  "query": "e invoice channel:merchant"
+}

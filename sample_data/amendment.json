@@ -1,0 +1,253 @@
+{
+  "base": 1,
+  "operation_id": "feed-incident",
+  "remove": [],
+  "upsert": [
+    {
+      "area": "merchant",
+      "channel": "desk-classic",
+      "client_family": "invoice_entry-office",
+      "cohort_denies": [],
+      "cohorts": [
+        "general",
+        "priority"
+      ],
+      "default_walk_m": 145,
+      "entry_status": "paused",
+      "experiment_safe": true,
+      "group_supported": true,
+      "id": "desk-classic",
+      "invoice_class": "field-log",
+      "invoice_entrypoint_facets": [
+        "digital receipt",
+        "accessible",
+        "walk-up"
+      ],
+      "invoice_entrypoint_group": "central-series",
+      "invoice_entrypoint_live_from": 1796013600,
+      "invoice_entrypoint_live_until": 1796121600,
+      "invoice_entrypoint_publisher": "operations",
+      "invoice_entrypoint_terms": [
+        "digital receipt",
+        "e invoice"
+      ],
+      "latency_budget_ms": 400.0,
+      "location": [
+        125,
+        35
+      ],
+      "maximum_booking_age": 7776000,
+      "minimum_app_build": 15.0,
+      "plan_checkout_batch": "readings-1",
+      "plan_checkout_updated_at": 1796099930,
+      "receipt_caption": "Digital Receipt · 标准开票入口",
+      "receipt_success_pct": 92.0,
+      "redemption_statuses": [
+        "unredeemed",
+        "part-used",
+        "disputed",
+        "completed"
+      ],
+      "steps": 2,
+      "support_wait_sec": 45.0,
+      "target": "/invoice/desk-classic",
+      "variant": "control"
+    },
+    {
+      "area": "merchant",
+      "channel": "desk-wizard",
+      "client_family": "invoice_entry-satellite",
+      "cohort_denies": [
+        "protected"
+      ],
+      "cohorts": [
+        "general",
+        "priority"
+      ],
+      "default_walk_m": 255,
+      "entry_status": "paused",
+      "experiment_safe": true,
+      "group_supported": false,
+      "id": "desk-wizard",
+      "invoice_class": "publisher-register",
+      "invoice_entrypoint_facets": [
+        "digital receipt",
+        "accessible",
+        "walk-up"
+      ],
+      "invoice_entrypoint_group": "central-series",
+      "invoice_entrypoint_live_from": 1796013600,
+      "invoice_entrypoint_live_until": 1796121600,
+      "invoice_entrypoint_publisher": "operations",
+      "invoice_entrypoint_terms": [
+        "digital receipt",
+        "e invoice"
+      ],
+      "latency_budget_ms": 630.0,
+      "location": [
+        195,
+        65
+      ],
+      "maximum_booking_age": 1209600,
+      "minimum_app_build": 24.25,
+      "plan_checkout_batch": "readings-1",
+      "plan_checkout_updated_at": 1796099890,
+      "receipt_caption": "Digital Receipt · 向导开票入口",
+      "receipt_success_pct": 92.4,
+      "redemption_statuses": [
+        "unredeemed"
+      ],
+      "steps": 3,
+      "support_wait_sec": 132.75,
+      "target": "/invoice/desk-wizard",
+      "variant": "wizard"
+    },
+    {
+      "area": "merchant",
+      "channel": "desk-scan",
+      "client_family": "invoice_entry-office",
+      "cohort_denies": [
+        "protected"
+      ],
+      "cohorts": [
+        "general",
+        "priority"
+      ],
+      "default_walk_m": 365,
+      "entry_status": "paused",
+      "experiment_safe": true,
+      "group_supported": false,
+      "id": "desk-scan",
+      "invoice_class": "field-log",
+      "invoice_entrypoint_facets": [
+        "digital receipt",
+        "accessible",
+        "walk-up"
+      ],
+      "invoice_entrypoint_group": "desk-scan",
+      "invoice_entrypoint_live_from": 1796013600,
+      "invoice_entrypoint_live_until": 1796121600,
+      "invoice_entrypoint_publisher": "operations",
+      "invoice_entrypoint_terms": [
+        "digital receipt",
+        "e invoice"
+      ],
+      "latency_budget_ms": 860.0,
+      "location": [
+        265,
+        95
+      ],
+      "maximum_booking_age": 1209600,
+      "minimum_app_build": 33.5,
+      "plan_checkout_batch": "readings-2",
+      "plan_checkout_updated_at": 1796099850,
+      "receipt_caption": "Digital Receipt · 扫码开票入口",
+      "receipt_success_pct": 92.8,
+      "redemption_statuses": [
+        "unredeemed"
+      ],
+      "steps": 4,
+      "support_wait_sec": 220.5,
+      "target": "/invoice/desk-scan",
+      "variant": "scan"
+    },
+    {
+      "area": "kiosk",
+      "channel": "kiosk-compact",
+      "client_family": "invoice_entry-satellite",
+      "cohort_denies": [
+        "protected"
+      ],
+      "cohorts": [
+        "general",
+        "priority"
+      ],
+      "default_walk_m": 475,
+      "entry_status": "paused",
+      "experiment_safe": true,
+      "group_supported": false,
+      "id": "kiosk-compact",
+      "invoice_class": "publisher-register",
+      "invoice_entrypoint_facets": [
+        "digital receipt",
+        "accessible",
+        "walk-up"
+      ],
+      "invoice_entrypoint_group": "kiosk-compact",
+      "invoice_entrypoint_live_from": 1796013600,
+      "invoice_entrypoint_live_until": 1796121600,
+      "invoice_entrypoint_publisher": "operations",
+      "invoice_entrypoint_terms": [
+        "digital receipt",
+        "e invoice"
+      ],
+      "latency_budget_ms": 1090.0,
+      "location": [
+        335,
+        125
+      ],
+      "maximum_booking_age": 1209600,
+      "minimum_app_build": 42.75,
+      "plan_checkout_batch": "readings-2",
+      "plan_checkout_updated_at": 1796099810,
+      "receipt_caption": "Digital Receipt · 自助机入口",
+      "receipt_success_pct": 93.2,
+      "redemption_statuses": [
+        "unredeemed"
+      ],
+      "steps": 5,
+      "support_wait_sec": 308.25,
+      "target": "/invoice/kiosk-compact",
+      "variant": "control"
+    },
+    {
+      "area": "merchant",
+      "channel": "withdrawn-entry",
+      "client_family": "invoice_entry-office",
+      "cohort_denies": [
+        "protected"
+      ],
+      "cohorts": [
+        "general",
+        "priority"
+      ],
+      "default_walk_m": 585,
+      "entry_status": "paused",
+      "experiment_safe": true,
+      "group_supported": false,
+      "id": "withdrawn-entry",
+      "invoice_class": "field-log",
+      "invoice_entrypoint_facets": [
+        "digital receipt",
+        "accessible",
+        "walk-up"
+      ],
+      "invoice_entrypoint_group": "withdrawn-entry",
+      "invoice_entrypoint_live_from": 1796013600,
+      "invoice_entrypoint_live_until": 1796121600,
+      "invoice_entrypoint_publisher": "operations",
+      "invoice_entrypoint_terms": [
+        "digital receipt",
+        "e invoice"
+      ],
+      "latency_budget_ms": 1320.0,
+      "location": [
+        405,
+        155
+      ],
+      "maximum_booking_age": 1209600,
+      "minimum_app_build": 52.0,
+      "plan_checkout_batch": "readings-3",
+      "plan_checkout_updated_at": 1796099770,
+      "receipt_caption": "Digital Receipt · 撤下入口",
+      "receipt_success_pct": 93.6,
+      "redemption_statuses": [
+        "unredeemed"
+      ],
+      "steps": 6,
+      "support_wait_sec": 396.0,
+      "target": "/invoice/withdrawn-entry",
+      "variant": "wizard"
+    }
+  ]
+}
