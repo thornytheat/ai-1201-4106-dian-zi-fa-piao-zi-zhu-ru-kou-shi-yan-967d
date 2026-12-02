@@ -39,7 +39,7 @@ def application(parser):
     endpoints = {'health': lambda args: InvoiceEntrypointDesk(args.db).health(), 'routes': lambda args: routes()}
     for name, callback in endpoints.items():
         commands.add_parser(name).set_defaults(handle=callback)
-    for name in ('request', 'publish', 'rollback', 'exposure'):
+    for name in ('request', 'publish', 'rollback', 'exposure', 'completion', 'closure'):
         if name == 'exposure' and not ENTRY_EXPOSURE_ENABLED:
             continue
         command = commands.add_parser(name)
@@ -62,6 +62,10 @@ def document(args):
     actions = {'publish': app.entry_registry.publish, 'rollback': app.entry_registry.rollback}
     if args.command == 'exposure':
         return app.entry_registry.exposure(instructions)
+    if args.command == 'completion':
+        return app.closure_service.record_completion(instructions)
+    if args.command == 'closure':
+        return app.closure_service.issue_closure(instructions)
     return actions[args.command](instructions)
 
 

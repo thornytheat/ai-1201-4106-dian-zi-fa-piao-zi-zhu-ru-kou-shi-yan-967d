@@ -80,6 +80,52 @@ class TestLiveWorkflow(CatalogCase):
         self.assertEqual(replies[0][1], replies[1][1])
         self.assertEqual(replies[0][1], replies[2][1])
 
+    def test_closure_endpoints_require_operator_and_freeze_documents(self):
+        from invoice_entry.exposure_breaker.observations import assignments, bucket
+        rules = self.entry_edition.entry_rules
+        layer, ranges = assignments(rules)
+        wizard_range = next(a for a in ranges if a[3] == 'wizard')
+
+        def find_decision(variant):
+            # 独立访客前缀，避免与熔断用例共享确定性访客名空间。
+            for number in range(3000):
+                visitor = f'zz-http-closure-{number}'
+                if not (wizard_range[0] <= bucket(layer, visitor) < wizard_range[1]):
+                    continue
+                status, decision = self.call('/api/invoice/entry',
+                                             self.entry_request_body(request_id=f'zz-http-d-{number}',
+                                                                     options={'visitor': visitor}))
+                self.assertEqual(status, 200)
+                route = decision['experiment']
+                if route.get('recordable') and route['variant'] == variant:
+                    return decision
+            self.fail('no suitable visitor')
+
+        decision = find_decision('wizard')
+        # 未确认曝光前报办结 → 422 no-confirmed-exposure。
+        completion = {'decision_id': decision['request_id'], 'invoice_id': 'http-inv-1',
+                      'entry_id': 'desk-wizard', 'recorded_at': self.entry_as_of}
+        status, denied = self.call('/api/completions', completion, 'runtime-proof-key')
+        self.assertEqual((status, denied['error']), (422, 'no-confirmed-exposure'))
+        # 无操作员凭据 → 403。
+        self.assertEqual(self.call('/api/completions', completion)[0], 403)
+
+        status, exposed = self.call('/api/exposures',
+                                    {'decision_id': decision['request_id'],
+                                     'shown_at': self.entry_as_of}, 'runtime-proof-key')
+        self.assertEqual((status, exposed['counted']), (200, True))
+        status, accepted = self.call('/api/completions', completion, 'runtime-proof-key')
+        self.assertEqual((status, accepted['counted']), (200, True))
+
+        closure_request = {'experiment': decision['experiment']['key'], 'closure_id': 'http-close-1'}
+        status, first = self.call('/api/closures', closure_request, 'runtime-proof-key')
+        self.assertEqual(status, 200)
+        self.assertTrue(first['frozen'])
+        # 同一 closure_id 重放，结项单原样返回。
+        status, again = self.call('/api/closures', closure_request, 'runtime-proof-key')
+        self.assertEqual(status, 200)
+        self.assertEqual(again, first)
+
     def test_actual_exposure_counts_trip_and_latch_breaker(self):
         from invoice_entry.exposure_breaker.observations import assignments, bucket
 

@@ -9,6 +9,7 @@ from .billing_cohorts.service import screen_invoice_entrypoints, visible_invoice
 from .exposure_breaker.service import context_for_invoice_entrypoints , review_experiments
 from .entry_selection.service import order_entry_matches
 from .invoice_assignment.service import write_invoice_assignment
+from .experiment_closure import ExperimentClosureService
 
 TITLE = '电子发票自助入口实验'
 PACKAGE = 'invoice_entry'
@@ -19,6 +20,7 @@ ENTRY_EXPOSURE_ENABLED = True
 class InvoiceEntrypointDesk:
     def __init__(self, path):
         self.entry_registry = InvoiceEntrypointRegister(path, index_invoice_entrypoint, retire_invoice_entrypoint_withdrawals=False, validate=check_entry_publication)
+        self.closure_service = ExperimentClosureService(path)
 
     def health(self):
         entry_edition_id = self.entry_registry.current_entry()

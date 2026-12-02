@@ -27,7 +27,9 @@ curl -sf http://127.0.0.1:18205/api/invoice/entry \
   -H 'Content-Type: application/json' --data-binary @sample_data/request.json
 ```
 
-`seed`、`request`、`publish`、`rollback`、`health`、`routes`、`serve` 可通过 `python3 -m invoice_entry --help` 查看。`--db` 指定持久化位置，默认 `var/catalog.sqlite`。Compose 数据存放在命名卷中，重建服务容器后仍有效。支持具备 pytest 的环境直接执行 `pytest -q`。
+`seed`、`request`、`publish`、`rollback`、`health`、`routes`、`serve`、`exposure`、`completion`、`closure` 可通过 `python3 -m invoice_entry --help` 查看。`--db` 指定持久化位置，默认 `var/catalog.sqlite`。Compose 数据存放在命名卷中，重建服务容器后仍有效。支持具备 pytest 的环境直接执行 `pytest -q`。
+
+结项链路：先经 `/api/invoice/entry` 取得分派，再用 `/api/exposures` 确认真实曝光；开票办成后 `/api/completions` 受理办结（无确认曝光不计入、同发票不重复计）；最后 `/api/closures` 签发不可变结项单，同时给出首次分派（ITT）与实际开成入口（PP）两套办成率及跨入口 crossover，据此输出新入口 `retain`/`hold`/`retire` 的常驻判定。
 
 ## 使用说明
 

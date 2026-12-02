@@ -32,6 +32,21 @@ CREATE TABLE IF NOT EXISTS exposures (
 );
 CREATE INDEX IF NOT EXISTS exposure_clock ON exposures(experiment,shown_at);
 CREATE TABLE IF NOT EXISTS experiment_latches (experiment TEXT PRIMARY KEY, tripped_at INTEGER NOT NULL);
+-- 开票办结：一张发票只保留第一条有效办结（invoice_id 唯一）。
+CREATE TABLE IF NOT EXISTS completions (
+  invoice_id TEXT PRIMARY KEY, decision TEXT NOT NULL, experiment TEXT NOT NULL,
+  assigned_variant TEXT NOT NULL, succeeded_entry TEXT NOT NULL, recorded_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS completion_clock ON completions(experiment,recorded_at);
+-- 被拒收的办结留痕，便于对账（确认曝光缺失、重复发票等）。
+CREATE TABLE IF NOT EXISTS completion_rejects (
+  invoice_id TEXT NOT NULL, decision TEXT, reason TEXT NOT NULL, recorded_at INTEGER NOT NULL
+);
+-- 结项单：签发即冻结，迟到数据不得改写；快照与判定原因一并落盘。
+CREATE TABLE IF NOT EXISTS closure_documents (
+  closure_id TEXT PRIMARY KEY, experiment TEXT NOT NULL,
+  cutoff_at INTEGER NOT NULL, issued_at INTEGER NOT NULL, document TEXT NOT NULL
+);
 INSERT OR IGNORE INTO revisions VALUES (0, NULL, '{}', 'initial');
 """
 

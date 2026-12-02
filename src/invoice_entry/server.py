@@ -8,6 +8,7 @@ from secrets import compare_digest
 
 from .contracts import InvoiceEntrypointReader, Rejected, decode, encode, identifier, words
 from .portal import ENTRY_LOOKUP, ENTRY_EXPOSURE_ENABLED
+from .experiment_closure.contracts import CLOSURE_PATH, COMPLETION_PATH
 
 ENTRY_PUBLISH, ENTRY_REVERT, EXPOSURE_PATH = '/api/releases', '/api/rollbacks', '/api/exposures'
 
@@ -50,6 +51,7 @@ def routes():
     writer = [ENTRY_PUBLISH, ENTRY_REVERT]
     if ENTRY_EXPOSURE_ENABLED:
         writer += [EXPOSURE_PATH]
+    writer += [COMPLETION_PATH, CLOSURE_PATH]
     return {'GET': ['/healthz', '/routes'], 'POST': [ENTRY_LOOKUP, *writer]}
 
 
@@ -118,6 +120,8 @@ class Handler(BaseHTTPRequestHandler):
         mutations = {ENTRY_PUBLISH: self.engine.entry_registry.publish, ENTRY_REVERT: self.engine.entry_registry.rollback}
         if ENTRY_EXPOSURE_ENABLED:
             mutations[EXPOSURE_PATH] = self.engine.entry_registry.exposure
+        mutations[COMPLETION_PATH] = self.engine.closure_service.record_completion
+        mutations[CLOSURE_PATH] = self.engine.closure_service.issue_closure
         for resource, command in mutations.items():
             actions[resource] = partial(self.mutate, command)
         self.entry_response(actions)

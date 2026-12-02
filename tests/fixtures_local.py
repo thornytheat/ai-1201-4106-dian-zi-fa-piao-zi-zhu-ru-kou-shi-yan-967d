@@ -39,10 +39,11 @@ class CatalogCase(TestCase):
     def perform(self, **entry_changes):
         return self.portal.search(self.entry_request_body(**entry_changes), self.reader)
 
-    def amend_entry(self, entry_edition_id=1, **entry_changes):
+    def amend_entry(self, entry_edition_id=1, operation_id=None, **entry_changes):
         if 'entry_rules' in entry_changes:
             entry_changes['settings'] = entry_changes.pop('entry_rules')
-        return self.portal.entry_registry.publish({'base': entry_edition_id, 'operation_id': f'change-{entry_edition_id}'} | entry_changes)
+        operation_id = operation_id or f'change-{entry_edition_id}-{len(entry_changes)}'
+        return self.portal.entry_registry.publish({'base': entry_edition_id, 'operation_id': operation_id} | entry_changes)
 
     def entry_record(self, entry_position=0):
         key = self.sample['initial']['upsert'][entry_position]['id']
